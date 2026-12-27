@@ -1,5 +1,5 @@
-import { Controller, useFormContext } from "react-hook-form";
-import { Field, FieldLabel } from "@/components/ui/field";
+import { Controller, useFormContext, useFormState } from "react-hook-form";
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
@@ -25,22 +25,32 @@ const SKALA = [
 
 export default function QuestionField({ question }: Props) {
   const { register, control } = useFormContext();
+  const { errors } = useFormState({ control, name: question.id });
+  const error = errors[question.id];
   const labelId = `${question.id}-label`;
 
   return (
-    <Field>
+    <Field data-invalid={!!error}>
       <FieldLabel id={labelId} htmlFor={question.id}>
         {question.label}
       </FieldLabel>
 
       {/* Short text */}
       {question.type === "SHORT_TEXT" && (
-        <Input id={question.id} {...register(question.id)} />
+        <Input
+          id={question.id}
+          aria-invalid={!!error}
+          {...register(question.id)}
+        />
       )}
 
       {/* Long text */}
       {question.type === "LONG_TEXT" && (
-        <Textarea id={question.id} {...register(question.id)} />
+        <Textarea
+          id={question.id}
+          aria-invalid={!!error}
+          {...register(question.id)}
+        />
       )}
 
       {/* Multiple Choice */}
@@ -130,6 +140,7 @@ export default function QuestionField({ question }: Props) {
         />
       )}
 
+      {/* Dropdown */}
       {question.type === "DROPDOWN" && (
         <Controller
           name={question.id}
@@ -150,6 +161,9 @@ export default function QuestionField({ question }: Props) {
           )}
         />
       )}
+
+      {/* Pesan error */}
+      <FieldError errors={[error as { message?: string } | undefined]} />
     </Field>
   );
 }

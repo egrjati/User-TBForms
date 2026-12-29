@@ -1,3 +1,46 @@
+import { useQuery } from "@tanstack/react-query";
+import { getUsers } from "@/features/users/user.api";
+
 export default function ManageUsers() {
-  return <h1 className="p-4 text-2xl font-semibold">Kelola User</h1>;
+  const {
+    data: users,
+    isPending,
+    isError,
+    error,
+  } = useQuery({
+    queryKey: ["users"],
+    queryFn: getUsers,
+  });
+
+  if (isPending) return <p className="p-4">Memuat...</p>;
+  if (isError) return <p className="p-4 text-destructive">{error.message}</p>;
+
+  return (
+    <div className="p-4 space-y-4">
+      <h1 className="text-2xl font-semibold">Kelola User</h1>
+
+      <div className="overflow-x-auto rounded-lg bg-white">
+        <table className="w-full text-left text-sm">
+          <thead className="border-b">
+            <tr>
+              <th className="p-3">Nama</th>
+              <th className="p-3">Email</th>
+              <th className="p-3">Role</th>
+              <th className="p-3">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {users.map((user) => (
+              <tr key={user.id} className="border-b last:border-0">
+                <td className="p-3">{user.nama}</td>
+                <td className="p-3">{user.email}</td>
+                <td className="p-3">{user.role}</td>
+                <td className="p-3">{user.isActive ? "Aktif" : "Nonaktif"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
 }

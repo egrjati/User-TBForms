@@ -33,3 +33,11 @@ export function updateUserStatus(id: string, isActive: boolean) {
     body: JSON.stringify({ isActive }),
   });
 }
+
+// Reset pw
+export function resetUserPassword(id: string, password: string) {
+  return api(`/api/user/${id}/password`, {
+    method: "PATCH",
+    body: JSON.stringify({ password }),
+  });
+}

@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getUsers } from "@/features/users/user.api";
 import CreateUserForm from "@/features/users/CreateUserForm";
 import UserStatusButton from "@/features/users/UserStatusButton";
+import ResetPasswordButton from "@/features/users/ResetPassword";
 
 export default function ManageUsers() {
   const {
@@ -19,13 +20,11 @@ export default function ManageUsers() {
 
   return (
     <div className="p-4 space-y-4">
-      <header className="flex justify-between px-2">
-        <h1 className="text-2xl font-semibold">Kelola User</h1>
-        <CreateUserForm />
-      </header>
+      <h1 className="text-2xl font-semibold">Kelola User</h1>
+      <CreateUserForm />
 
       <div className="overflow-x-auto rounded-lg bg-white">
-        <table className="w-full text-left text-sm">
+        <table className="w-full whitespace-nowrap text-left text-sm">
           <thead className="border-b">
             <tr>
               <th className="p-3">Nama</th>
@@ -44,7 +43,10 @@ export default function ManageUsers() {
                 <td className="p-3">{user.isActive ? "Aktif" : "Nonaktif"}</td>
                 <td className="p-3">
                   {user.role !== "SUPERADMIN" && (
-                    <UserStatusButton user={user} />
+                    <div className="flex gap-2">
+                      <UserStatusButton user={user} />
+                      <ResetPasswordButton user={user} />
+                    </div>
                   )}
                 </td>
               </tr>

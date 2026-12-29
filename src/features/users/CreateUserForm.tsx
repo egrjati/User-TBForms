@@ -34,9 +34,9 @@ export default function CreateUserForm() {
     <form
       onSubmit={handleSubmit((values) => mutation.mutate(values))}
       noValidate
-      className="max-w-sm space-y-3 rounded-lg bg-white p-4"
+      className="grid gap-3 rounded-lg bg-white p-4 md:grid-cols-[1fr_1fr_1fr_auto] md:items-start"
     >
-      <h2 className="font-semibold">Tambah User</h2>
+      <h2 className="col-span-full font-semibold">Tambah User</h2>
 
       {fields.map((field) => (
         <div key={field.name} className="space-y-1">
@@ -55,15 +55,15 @@ export default function CreateUserForm() {
         </div>
       ))}
 
+      <Button type="submit" className="md:mt-4.5" disabled={mutation.isPending}>
+        {mutation.isPending ? "Menyimpan..." : "Tambah"}
+      </Button>
+
       {mutation.isError && (
-        <p role="alert" className="text-sm text-destructive">
+        <p role="alert" className="col-span-full text-sm text-destructive">
           {mutation.error.message}
         </p>
       )}
-
-      <Button type="submit" disabled={mutation.isPending}>
-        {mutation.isPending ? "Menyimpan..." : "Tambah"}
-      </Button>
     </form>
   );
 }

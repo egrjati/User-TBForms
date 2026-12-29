@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { getUsers } from "@/features/users/user.api";
+import CreateUserForm from "@/features/users/CreateUserForm";
 
 export default function ManageUsers() {
   const {
@@ -17,7 +18,10 @@ export default function ManageUsers() {
 
   return (
     <div className="p-4 space-y-4">
-      <h1 className="text-2xl font-semibold">Kelola User</h1>
+      <header className="flex justify-between px-2">
+        <h1 className="text-2xl font-semibold">Kelola User</h1>
+        <CreateUserForm />
+      </header>
 
       <div className="overflow-x-auto rounded-lg bg-white">
         <table className="w-full text-left text-sm">

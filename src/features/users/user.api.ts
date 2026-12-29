@@ -2,6 +2,7 @@ import { api } from "@/lib/api";
 import type { Role } from "@/features/auth/token";
 import type { CreateUserInput } from "./user.schema";
 
+// Create User
 export function createUser(data: CreateUserInput) {
   return api<User>("/api/user", {
     method: "POST",
@@ -9,6 +10,7 @@ export function createUser(data: CreateUserInput) {
   });
 }
 
+// Type, pindah nanti
 export type User = {
   id: string;
   nama: string;
@@ -19,6 +21,15 @@ export type User = {
   updatedAt: string;
 };
 
+// Get
 export function getUsers() {
   return api<User[]>("/api/user");
+}
+
+// Update Status
+export function updateUserStatus(id: string, isActive: boolean) {
+  return api(`/api/user/${id}/status`, {
+    method: "PATCH",
+    body: JSON.stringify({ isActive }),
+  });
 }

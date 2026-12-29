@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { getUsers } from "@/features/users/user.api";
 import CreateUserForm from "@/features/users/CreateUserForm";
+import UserStatusButton from "@/features/users/UserStatusButton";
 
 export default function ManageUsers() {
   const {
@@ -31,6 +32,7 @@ export default function ManageUsers() {
               <th className="p-3">Email</th>
               <th className="p-3">Role</th>
               <th className="p-3">Status</th>
+              <th className="p-3">Aksi</th>
             </tr>
           </thead>
           <tbody>
@@ -40,6 +42,11 @@ export default function ManageUsers() {
                 <td className="p-3">{user.email}</td>
                 <td className="p-3">{user.role}</td>
                 <td className="p-3">{user.isActive ? "Aktif" : "Nonaktif"}</td>
+                <td className="p-3">
+                  {user.role !== "SUPERADMIN" && (
+                    <UserStatusButton user={user} />
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>

@@ -1,14 +1,3 @@
-import Sidebar from "@/components/layout/Sidebar";
-
-function AdminDashboard() {
-  return (
-    <div className="flex">
-      <aside>
-        <Sidebar />
-      </aside>
-
-      <main className=" min-h-screen w-full bg-sky-300"></main>
-    </div>
-  );
+export default function AdminDashboard() {
+  return <h1 className="p-4 text-2xl font-semibold">Dashboard</h1>;
 }
-export default AdminDashboard;

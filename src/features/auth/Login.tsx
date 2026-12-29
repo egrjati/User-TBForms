@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { login } from "./auth.api";
 import { loginSchema, type LoginInput } from "./auth.schema";
 import { useNavigate } from "react-router";
-import { setToken } from "./token";
+import { setToken, setRole } from "./token";
 
 export default function LoginPage() {
   const {
@@ -22,6 +22,7 @@ export default function LoginPage() {
     mutationFn: login,
     onSuccess: (data) => {
       setToken(data.token);
+      setRole(data.user.role);
       navigate("/admin", { replace: true });
     },
   });

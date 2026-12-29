@@ -8,7 +8,7 @@ export default function AdminLayout() {
         <Sidebar />
       </aside>
 
-      <main className="min-h-screen w-full bg-sky-300">
+      <main className="min-h-screen w-full min-w-0 bg-sky-300">
         <Outlet />
       </main>
     </div>

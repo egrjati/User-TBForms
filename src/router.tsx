@@ -5,8 +5,10 @@ import NotFoundPage from "@/pages/NotFoundPage";
 import RequireAuth from "@/features/auth/RequireAuth";
 import AdminDashboard from "./pages/AdminDashboard";
 import RequireSuperAdmin from "@/features/auth/RequireSuperAdmin";
-import ManageUsers from "./pages/ManageUsers";
+import ManageUsers from "./features/users/ManageUsers";
 import AdminLayout from "@/components/layout/AdminLayout";
+import FormList from "@/features/forms/FormList";
+import CreateForm from "@/features/forms/CreateForm";
 
 export const router = createBrowserRouter([
   { path: "/f/:slug", element: <PublicFormPage /> },
@@ -18,6 +20,8 @@ export const router = createBrowserRouter([
         element: <AdminLayout />,
         children: [
           { path: "/admin", element: <AdminDashboard /> },
+          { path: "/admin/forms", element: <FormList /> },
+          { path: "/admin/forms/new", element: <CreateForm /> },
           {
             element: <RequireSuperAdmin />,
             children: [{ path: "/admin/users", element: <ManageUsers /> }],

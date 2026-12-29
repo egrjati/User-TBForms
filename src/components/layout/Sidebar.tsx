@@ -1,4 +1,5 @@
-import { NavLink } from "react-router";
+import { useState } from "react";
+import { NavLink, useLocation } from "react-router";
 import LogoutButton from "@/features/auth/LogoutButton";
 import { getRole } from "@/features/auth/token";
 
@@ -9,6 +10,8 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
 
 function Sidebar() {
   const isSuperAdmin = getRole() === "SUPERADMIN";
+  const { pathname } = useLocation();
+  const [formOpen, setFormOpen] = useState(pathname.startsWith("/admin/forms"));
 
   return (
     <div className="min-h-screen w-64 flex flex-col p-4 justify-between bg-white">
@@ -19,6 +22,26 @@ function Sidebar() {
           <NavLink to="/admin" end className={linkClass}>
             Dashboard
           </NavLink>
+
+          <button
+            type="button"
+            aria-expanded={formOpen}
+            onClick={() => setFormOpen(!formOpen)}
+            className="flex justify-between rounded-md px-3 py-2 text-sm hover:bg-gray-100"
+          >
+            Form <span>{formOpen ? "▾" : "▸"}</span>
+          </button>
+
+          {formOpen && (
+            <div className="ml-3 flex flex-col gap-1">
+              <NavLink to="/admin/forms" end className={linkClass}>
+                Daftar Form
+              </NavLink>
+              <NavLink to="/admin/forms/new" className={linkClass}>
+                Tambah Form
+              </NavLink>
+            </div>
+          )}
 
           {isSuperAdmin && (
             <NavLink to="/admin/users" className={linkClass}>

@@ -5,7 +5,7 @@ import NotFoundPage from "@/pages/NotFoundPage";
 import RequireAuth from "@/features/auth/RequireAuth";
 import AdminDashboard from "./pages/AdminDashboard";
 import RequireSuperAdmin from "@/features/auth/RequireSuperAdmin";
-import ManageUsers from "./pages/ManageUsers";
+import ManageUsers from "./features/users/ManageUsers";
 import AdminLayout from "@/components/layout/AdminLayout";
 import FormList from "@/features/forms/FormList";
 import CreateForm from "@/features/forms/CreateForm";

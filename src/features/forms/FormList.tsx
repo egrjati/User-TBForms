@@ -1,16 +1,16 @@
 import { useQuery } from "@tanstack/react-query";
-import { getForms } from "@/features/forms/form.api";
+import { getRole } from "@/features/auth/token";
+import { getForms } from "./form.api";
+import TransferOwnerSelect from "./TransferOwnerSelect";
 
-export default function AdminDashboard() {
+export default function FormList() {
+  const isSuperAdmin = getRole() === "SUPERADMIN";
   const {
     data: forms,
     isPending,
     isError,
     error,
-  } = useQuery({
-    queryKey: ["forms"],
-    queryFn: getForms,
-  });
+  } = useQuery({ queryKey: ["forms"], queryFn: getForms });
 
   if (isPending) return <p className="p-4">Memuat...</p>;
   if (isError) return <p className="p-4 text-destructive">{error.message}</p>;
@@ -26,6 +26,7 @@ export default function AdminDashboard() {
               <th className="p-3">Judul</th>
               <th className="p-3">Status</th>
               <th className="p-3">Pemilik</th>
+              {isSuperAdmin && <th className="p-3">Aksi</th>}
             </tr>
           </thead>
           <tbody>
@@ -34,6 +35,11 @@ export default function AdminDashboard() {
                 <td className="p-3">{form.judul}</td>
                 <td className="p-3">{form.status}</td>
                 <td className="p-3">{form.user.nama}</td>
+                {isSuperAdmin && (
+                  <td className="p-3">
+                    <TransferOwnerSelect form={form} />
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>

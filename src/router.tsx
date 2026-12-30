@@ -10,6 +10,7 @@ import AdminLayout from "@/components/layout/AdminLayout";
 import FormList from "@/features/forms/FormList";
 import CreateForm from "@/features/forms/CreateForm";
 import EditForm from "./features/forms/EditForm";
+import QuestionEditor from "./features/questions/QuestionEditor";
 
 export const router = createBrowserRouter([
   { path: "/f/:slug", element: <PublicFormPage /> },
@@ -24,6 +25,7 @@ export const router = createBrowserRouter([
           { path: "/admin/forms", element: <FormList /> },
           { path: "/admin/forms/new", element: <CreateForm /> },
           { path: "/admin/forms/:id/edit", element: <EditForm /> },
+          { path: "/admin/forms/:id/questions", element: <QuestionEditor /> },
           {
             element: <RequireSuperAdmin />,
             children: [{ path: "/admin/users", element: <ManageUsers /> }],

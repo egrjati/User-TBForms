@@ -31,6 +31,7 @@ export default function FormList() {
               <th className="p-3">Status</th>
               <th className="p-3">Pemilik</th>
               <th className="p-3">Link Form</th>
+              <th className="p-3">Ownership</th>
               {isSuperAdmin && <th className="p-3">Aksi</th>}
             </tr>
           </thead>
@@ -46,8 +47,17 @@ export default function FormList() {
                   <CopyLinkButton form={form} />
                 </td>
                 <td className="p-3">
+                  {isSuperAdmin && <TransferOwnerSelect form={form} />}
+                </td>
+                <td className="p-3">
                   <div className="flex items-center gap-3">
-                    {isSuperAdmin && <TransferOwnerSelect form={form} />}
+                    <Link
+                      to={`/admin/forms/${form.id}/questions`}
+                      className="text-sm text-sky-700 underline"
+                    >
+                      Pertanyaan
+                    </Link>
+
                     {form.userId === getUserId() && (
                       <Link
                         to={`/admin/forms/${form.id}/edit`}

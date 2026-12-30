@@ -14,7 +14,7 @@ function Sidebar() {
   const [formOpen, setFormOpen] = useState(pathname.startsWith("/admin/forms"));
 
   return (
-    <div className="min-h-screen w-64 flex flex-col p-4 justify-between bg-white">
+    <div className="min-h-screen w-64 flex flex-col p-4 justify-between bg-[#2556af]">
       <div>
         <p className="mb-4 text-center font-semibold">Admin Dashboard</p>
 
@@ -29,16 +29,16 @@ function Sidebar() {
             onClick={() => setFormOpen(!formOpen)}
             className="flex justify-between rounded-md px-3 py-2 text-sm hover:bg-gray-100"
           >
-            Form <span>{formOpen ? "▾" : "▸"}</span>
+            Manage Form <span>{formOpen ? "▾" : "▸"}</span>
           </button>
 
           {formOpen && (
             <div className="ml-3 flex flex-col gap-1">
               <NavLink to="/admin/forms" end className={linkClass}>
-                Daftar Form
+                Form
               </NavLink>
               <NavLink to="/admin/forms/new" className={linkClass}>
-                Tambah Form
+                Create Form
               </NavLink>
             </div>
           )}

@@ -5,6 +5,7 @@ import TransferOwnerSelect from "./TransferOwnerSelect";
 import { Link } from "react-router";
 import StatusSelect from "./StatusSelect";
 import DeleteFormButton from "./DeleteButton";
+import CopyLinkButton from "./CopyLinkButton";
 
 export default function FormList() {
   const isSuperAdmin = getRole() === "SUPERADMIN";
@@ -29,6 +30,7 @@ export default function FormList() {
               <th className="p-3">Judul</th>
               <th className="p-3">Status</th>
               <th className="p-3">Pemilik</th>
+              <th className="p-3">Link Form</th>
               {isSuperAdmin && <th className="p-3">Aksi</th>}
             </tr>
           </thead>
@@ -41,6 +43,9 @@ export default function FormList() {
                 </td>
                 <td className="p-3">{form.user.nama}</td>
                 <td className="p-3">
+                  <CopyLinkButton form={form} />
+                </td>
+                <td className="p-3">
                   <div className="flex items-center gap-3">
                     {isSuperAdmin && <TransferOwnerSelect form={form} />}
                     {form.userId === getUserId() && (
@@ -51,10 +56,11 @@ export default function FormList() {
                         Edit
                       </Link>
                     )}
+
+                    {form.userId === getUserId() && (
+                      <DeleteFormButton form={form} />
+                    )}
                   </div>
-                  {form.userId === getUserId() && (
-                    <DeleteFormButton form={form} />
-                  )}
                 </td>
               </tr>
             ))}

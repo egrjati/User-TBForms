@@ -35,7 +35,7 @@ export default function TransferOwnerSelect({ form }: { form: Form }) {
       className="rounded-md border bg-white p-2 text-sm"
     >
       <option value="" disabled>
-        {mutation.isPending ? "Memindahkan..." : "Pindahkan ke..."}
+        {mutation.isPending ? "Memindahkan..." : "Pindah"}
       </option>
       {targets.map((u) => (
         <option key={u.id} value={u.id}>

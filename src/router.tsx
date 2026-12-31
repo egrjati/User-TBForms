@@ -12,6 +12,9 @@ import CreateForm from "@/features/forms/CreateForm";
 import EditForm from "./features/forms/EditForm";
 import QuestionEditor from "./features/questions/QuestionEditor";
 import CategoryList from "./features/categories/CategoryList";
+import ResponseList from "./features/responses/ResponseList";
+import ResponseDetail from "./features/responses/ResponseDetail";
+import ResponseRecap from "./features/responses/ResponseRecap";
 
 export const router = createBrowserRouter([
   { path: "/f/:slug", element: <PublicFormPage /> },
@@ -28,6 +31,15 @@ export const router = createBrowserRouter([
           { path: "/admin/forms/:id/edit", element: <EditForm /> },
           { path: "/admin/forms/:id/questions", element: <QuestionEditor /> },
           { path: "/admin/forms/:id/categories", element: <CategoryList /> },
+          { path: "/admin/forms/:id/responses", element: <ResponseList /> },
+          {
+            path: "/admin/forms/:id/responses/:responsId",
+            element: <ResponseDetail />,
+          },
+          {
+            path: "/admin/forms/:id/responses/rekap",
+            element: <ResponseRecap />,
+          },
           {
             element: <RequireSuperAdmin />,
             children: [{ path: "/admin/users", element: <ManageUsers /> }],

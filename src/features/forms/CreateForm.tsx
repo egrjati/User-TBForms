@@ -34,24 +34,76 @@ export default function FormCreate() {
   });
 
   return (
-    <form
-      onSubmit={handleSubmit((v) => mutation.mutate(v))}
-      className="max-w-md space-y-4"
-    >
-      <Input placeholder="Judul form" {...register("judul")} />
-      {errors.judul && (
-        <p className="text-sm text-red-600">{errors.judul.message}</p>
-      )}
+    <div className="space-y-4 p-6">
+      <div>
+        <h1 className="text-2xl font-semibold">Buat form baru</h1>
+        <p className="text-sm text-muted-foreground">
+          Pertanyaan bisa ditambahkan setelah form disimpan.
+        </p>
+      </div>
 
-      <Textarea placeholder="Deskripsi (opsional)" {...register("deskripsi")} />
+      <form
+        onSubmit={handleSubmit((v) => mutation.mutate(v))}
+        className="rounded-xl bg-white"
+      >
+        <div className="space-y-4 p-6">
+          <div className="space-y-2">
+            <label htmlFor="judul" className="text-sm font-medium">
+              Judul form
+            </label>
+            <Input
+              id="judul"
+              placeholder="Contoh: Survei Kedai Kopi"
+              aria-invalid={!!errors.judul}
+              {...register("judul")}
+            />
+            {errors.judul && (
+              <p className="text-sm text-destructive">{errors.judul.message}</p>
+            )}
+          </div>
 
-      {mutation.isError && (
-        <p className="text-sm text-red-600">{mutation.error.message}</p>
-      )}
+          <div className="space-y-2">
+            <label htmlFor="deskripsi" className="text-sm font-medium">
+              Deskripsi{" "}
+              <span className="font-normal text-muted-foreground">
+                (opsional)
+              </span>
+            </label>
+            <Textarea
+              id="deskripsi"
+              placeholder="Jelaskan tujuan form ini kepada responden"
+              className="min-h-24"
+              {...register("deskripsi")}
+            />
+          </div>
 
-      <Button type="submit" disabled={mutation.isPending}>
-        {mutation.isPending ? "Menyimpan..." : "Simpan"}
-      </Button>
-    </form>
+          {mutation.isError && (
+            <p
+              role="alert"
+              className="rounded-lg bg-red-50 p-3 text-sm text-destructive"
+            >
+              {mutation.error.message}
+            </p>
+          )}
+        </div>
+
+        <div className="flex justify-end gap-2 border-t px-6 py-4">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => navigate("/admin/forms")}
+          >
+            Batal
+          </Button>
+          <Button
+            type="submit"
+            disabled={mutation.isPending}
+            className="bg-indigo-600 text-white hover:bg-indigo-700"
+          >
+            {mutation.isPending ? "Menyimpan..." : "Simpan form"}
+          </Button>
+        </div>
+      </form>
+    </div>
   );
 }

@@ -41,3 +41,9 @@ export function resetUserPassword(id: string, password: string) {
     body: JSON.stringify({ password }),
   });
 }
+
+// Delete User
+// Delete User
+export function deleteUser(id: string) {
+  return api(`/api/user/${id}`, { method: "DELETE" });
+}

@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import { updateUserStatus, type User } from "./user.api";
+// sesuaikan 2 import ini dengan isi user.api.ts
+import { updateUserStatus, type User } from "@/features/users/user.api";
 
 export default function UserStatusButton({ user }: { user: User }) {
   const queryClient = useQueryClient();
@@ -11,20 +12,19 @@ export default function UserStatusButton({ user }: { user: User }) {
     onError: (error) => window.alert(error.message),
   });
 
-  const label = user.isActive ? "Nonaktifkan" : "Aktifkan";
-
-  const handleClick = () => {
-    if (window.confirm(`${label} user ${user.nama}?`)) mutation.mutate();
-  };
+  function handleClick() {
+    if (user.isActive && !window.confirm(`Nonaktifkan ${user.nama}?`)) return;
+    mutation.mutate();
+  }
 
   return (
     <Button
       size="sm"
-      variant={user.isActive ? "destructive" : "outline"}
-      disabled={mutation.isPending}
+      variant={user.isActive ? "default" : "outline"}
       onClick={handleClick}
+      disabled={mutation.isPending}
     >
-      {mutation.isPending ? "Memproses..." : label}
+      {user.isActive ? "Aktif" : "Nonaktif"}
     </Button>
   );
 }

@@ -3,6 +3,7 @@ import { getUsers } from "@/features/users/user.api";
 import CreateUserForm from "@/features/users/CreateUserForm";
 import UserStatusButton from "@/features/users/UserStatusButton";
 import ResetPasswordButton from "@/features/users/ResetPassword";
+import { DeleteUserButton } from "@/features/users/DeleteUser";
 
 export default function ManageUsers() {
   const {
@@ -26,7 +27,7 @@ export default function ManageUsers() {
       <div className="overflow-x-auto rounded-lg bg-white">
         <table className="w-full whitespace-nowrap text-left text-sm">
           <thead className="border-b">
-            <tr>
+            <tr className="text-center">
               <th className="p-3">Nama</th>
               <th className="p-3">Email</th>
               <th className="p-3">Role</th>
@@ -36,16 +37,22 @@ export default function ManageUsers() {
           </thead>
           <tbody>
             {users.map((user) => (
-              <tr key={user.id} className="border-b last:border-0">
+              <tr key={user.id} className="border-b last:border-0 text-center">
                 <td className="p-3">{user.nama}</td>
                 <td className="p-3">{user.email}</td>
                 <td className="p-3">{user.role}</td>
-                <td className="p-3">{user.isActive ? "Aktif" : "Nonaktif"}</td>
+                <td className="p-3">
+                  {user.role === "SUPERADMIN" ? (
+                    <p className="p-3 text-sky-700">Aktif</p>
+                  ) : (
+                    <UserStatusButton user={user} />
+                  )}
+                </td>
                 <td className="p-3">
                   {user.role !== "SUPERADMIN" && (
-                    <div className="flex gap-2">
-                      <UserStatusButton user={user} />
+                    <div className="flex justify-center gap-2">
                       <ResetPasswordButton user={user} />
+                      <DeleteUserButton id={user.id} nama={user.nama} />
                     </div>
                   )}
                 </td>
